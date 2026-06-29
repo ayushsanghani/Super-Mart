@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Customer {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  phone     String?
+  address   String?
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  image     String?
+  isVisible Boolean   @default(true)
+  order     Int       @default(0)
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  id            String   @id @default(uuid())
+  name          String
+  description   String?
+  price         Float
+  discountPrice Float?
+  image         String?
+  stockStatus   String   @default("In Stock") // Legacy, keeping for UI
+  stockQuantity Int      @default(100)
+  isVisible     Boolean  @default(true)
+  categoryId    String
+  category      Category @relation(fields: [categoryId], references: [id])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Coupon {
+  id            String   @id @default(uuid())
+  code          String   @unique
+  discountType  String   // "PERCENTAGE" or "FIXED"
+  discountValue Float
+  expiryDate    DateTime?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Order {
+  id              String    @id @default(uuid())
+  customerName    String
+  customerMobile  String
+  customerAddress String
+  notes           String?
+  totalAmount     Float
+  deliveryCharge  Float
+  discountApplied Float     @default(0)
+  couponCode      String?
+  status          String    @default("Pending") // Pending, Processing, Shipped, Delivered, Cancelled
+  items           String    // JSON string of order items
+  customerId      String?
+  customer        Customer? @relation(fields: [customerId], references: [id])
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Settings {
+  id                    String   @id @default("default")
+  storeName             String   @default("Velenja Mart")
+  contactEmail          String?
+  minOrder              Float    @default(99.0)
+  deliveryCharge        Float    @default(30.0)
+  freeDeliveryThreshold Float    @default(499.0)
+  whatsappNumber        String   @default("9265838104")
+  taxRate               Float    @default(0.0)
+  bannerImage           String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}

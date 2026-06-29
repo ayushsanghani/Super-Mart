@@ -1,0 +1,326 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1000;
+  animation: fadeIn var(--transition-normal);
+}
+
+.cart {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg-main);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.2);
+  transform: translateX(100%);
+  animation: slideIn var(--transition-bounce) forwards;
+}
+
+@keyframes slideIn {
+  to { transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.header h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.closeBtn {
+  color: var(--text-primary);
+  background-color: var(--bg-main);
+  border-radius: 50%;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.closeBtn:hover {
+  background-color: var(--border);
+  transform: rotate(90deg);
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: var(--text-muted);
+  background-color: var(--bg-main);
+  padding: 40px;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 5rem;
+  opacity: 0.5;
+  margin-bottom: 10px;
+}
+
+.progressContainer {
+  padding: 16px 24px;
+  background-color: var(--bg-card);
+  margin-bottom: 8px;
+  box-shadow: 0 4px 6px -4px rgba(0,0,0,0.05);
+}
+
+.progressMsg {
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.progressMsg span {
+  color: var(--secondary);
+  font-weight: 800;
+}
+
+.progressMsgSuccess {
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  color: var(--secondary);
+  font-weight: 800;
+}
+
+.progressBar {
+  height: 8px;
+  background-color: var(--bg-main);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--secondary);
+  transition: width 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.itemsList {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cartItem {
+  display: flex;
+  gap: 16px;
+  background: var(--bg-card);
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast);
+}
+
+.cartItem:hover {
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+}
+
+.itemImage {
+  width: 72px;
+  height: 72px;
+  background-color: var(--bg-main);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px solid var(--border-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.itemContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.itemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.itemName {
+  font-size: 0.95rem;
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.3;
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itemFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.itemPrice {
+  font-weight: 800;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+}
+
+.removeBtn {
+  color: var(--text-muted);
+  padding: 4px;
+  display: flex;
+  transition: color var(--transition-fast);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  margin-top: -4px;
+  margin-right: -4px;
+}
+
+.removeBtn:hover {
+  color: var(--accent);
+}
+
+.qtyControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--secondary);
+  border-radius: var(--radius-sm);
+  color: white;
+  overflow: hidden;
+  height: 32px;
+  box-shadow: 0 2px 4px rgba(12, 131, 31, 0.2);
+}
+
+.qtyControls button {
+  width: 28px;
+  height: 100%;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.qtyControls button:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.qtyControls span {
+  width: 28px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.footer {
+  padding: 24px;
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border-light);
+  box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.totalRow {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--border);
+  margin-bottom: 20px;
+}
+
+.checkoutBtn {
+  width: 100%;
+  padding: 16px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background-color: var(--secondary);
+  color: white;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 12px rgba(12, 131, 31, 0.25);
+  transition: all var(--transition-fast);
+}
+
+.checkoutBtn:hover {
+  background-color: var(--secondary-hover);
+  box-shadow: 0 6px 16px rgba(12, 131, 31, 0.35);
+  transform: translateY(-2px);
+}
+
+.checkoutBtn:active {
+  transform: scale(0.98);
+}
+
+.checkoutBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.minOrderWarning {
+  color: var(--accent);
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: -12px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
