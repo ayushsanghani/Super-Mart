@@ -221,3 +221,18 @@
   50% { transform: scale(1.3); }
   100% { transform: scale(1); }
 }
+
+@media (max-width: 768px) {
+  .content { padding: 0 8px 10px; }
+  .title { font-size: 0.75rem; min-height: 2.6em; margin-bottom: 2px; }
+  .unit { margin-bottom: 8px; font-size: 0.7rem; }
+  .price { font-size: 0.85rem; }
+  .actions { width: 60px; height: 28px; }
+  .addBtn { font-size: 0.75rem; }
+  .qtyBtn { font-size: 0.9rem; width: 20px; }
+  .qtyValue { font-size: 0.75rem; }
+  .productImg { padding: 12px; }
+  .stockBadge { font-size: 0.55rem; padding: 3px 6px; right: 38px; top: 6px; }
+  .discountBadge { font-size: 0.55rem; padding: 3px 6px; }
+  .wishlistBtn { width: 28px; height: 28px; top: 6px; right: 6px; }
+}

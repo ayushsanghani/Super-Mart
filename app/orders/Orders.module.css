@@ -452,3 +452,17 @@
     padding: 1.5rem 0.5rem;
   }
 }
+
+@media (max-width: 480px) {
+  .container { padding: 2rem 1rem; }
+  .header h1 { font-size: 2rem; }
+  .orderCard { padding: 1.5rem; }
+  .trackerWrapper::before { left: 20px; right: 20px; }
+  .trackerProgress { left: 20px; width: calc(var(--progress-ratio) * 100% - var(--progress-ratio) * 40px); }
+  .step { width: 45px; }
+  .stepIcon { width: 24px; height: 24px; }
+  .stepLabel { font-size: 0.65rem; }
+  .customerInfo, .itemsInfo, .paymentSummary { padding: 1.25rem; }
+  .orderDate { font-size: 1.1rem; }
+  .summaryRow.total { font-size: 1.15rem; }
+}

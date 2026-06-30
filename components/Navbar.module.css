@@ -399,6 +399,11 @@
     width: 100%;
   }
 
+  .searchInput {
+    padding: 10px 16px 10px 38px;
+    font-size: 0.9rem;
+  }
+
   /* Mobile specific buttons */
   .mobileCartBtn {
     display: flex;

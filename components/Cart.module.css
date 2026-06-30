@@ -324,3 +324,17 @@
   margin-bottom: 16px;
   font-weight: 600;
 }
+
+@media (max-width: 480px) {
+  .header { padding: 16px; }
+  .itemsList { padding: 16px; gap: 12px; }
+  .cartItem { padding: 12px; gap: 12px; }
+  .itemImage { width: 60px; height: 60px; padding: 4px; }
+  .itemName { font-size: 0.85rem; }
+  .itemPrice { font-size: 0.95rem; }
+  .qtyControls { height: 28px; }
+  .qtyControls button { width: 24px; font-size: 1rem; }
+  .qtyControls span { width: 24px; font-size: 0.85rem; }
+  .footer { padding: 16px; }
+  .checkoutBtn { padding: 12px; font-size: 1rem; }
+}

@@ -279,3 +279,12 @@
     position: static;
   }
 }
+
+@media (max-width: 480px) {
+  .container { padding: 20px 16px; }
+  .formSection { padding: 20px; }
+  .summarySection { padding: 20px; }
+  .header h1 { font-size: 1.8rem; }
+  .formSection h2, .summarySection h2 { font-size: 1.25rem; }
+  .paymentCard { padding: 16px; gap: 12px; }
+}
