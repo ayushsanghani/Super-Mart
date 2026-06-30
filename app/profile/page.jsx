@@ -87,7 +87,7 @@ export default function ProfilePage() {
           .single();
         
         if (data) {
-          setProfile(data);
+          setProfile({ ...data, created_at: user.created_at });
           setFormData(data);
         } else {
           // 3. Create profile if missing (fallback if trigger failed)
@@ -96,7 +96,7 @@ export default function ProfilePage() {
             email: user.email,
             full_name: user.user_metadata?.full_name || user.user_metadata?.name || '',
             avatar_url: user.user_metadata?.avatar_url || user.user_metadata?.picture || '',
-            provider: user.app_metadata?.provider || 'google'
+            provider: user.app_metadata?.provider || 'email'
           };
           
           const { data: createdData, error: createError } = await supabase
@@ -106,7 +106,7 @@ export default function ProfilePage() {
             .single();
             
           if (createdData) {
-            setProfile(createdData);
+            setProfile({ ...createdData, created_at: user.created_at });
             setFormData(createdData);
           }
         }
@@ -293,6 +293,16 @@ export default function ProfilePage() {
                 <div className={styles.infoItem}>
                   <span className={styles.label}>Phone Number</span>
                   <span className={styles.value}>{profile.phone || 'Not provided'}</span>
+                </div>
+                <div className={styles.infoItem}>
+                  <span className={styles.label}>Login Method</span>
+                  <span className={styles.value} style={{ textTransform: 'capitalize' }}>{profile.provider || 'Email'}</span>
+                </div>
+                <div className={styles.infoItem}>
+                  <span className={styles.label}>Account Created</span>
+                  <span className={styles.value}>
+                    {profile.created_at ? new Intl.DateTimeFormat('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(profile.created_at)) : 'N/A'}
+                  </span>
                 </div>
               </div>
             ) : (
