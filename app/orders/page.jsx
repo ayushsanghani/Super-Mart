@@ -158,90 +158,126 @@ export default function OrdersPage() {
               ? order.id.slice(-6) 
               : order.id.slice(0, 8).toUpperCase();
             
+            // Determine badges
+            const statusLower = (order.status || '').toLowerCase();
+            const paymentLower = (order.paymentStatus || '').toLowerCase();
+            
+            let statusBadgeClass = styles.badgeDefault;
+            if (statusLower === 'pending') statusBadgeClass = styles.badgePending;
+            else if (statusLower === 'processing' || statusLower === 'accepted') statusBadgeClass = styles.badgeProcessing;
+            else if (statusLower === 'shipped') statusBadgeClass = styles.badgeShipped;
+            else if (statusLower === 'delivered') statusBadgeClass = styles.badgeDelivered;
+            else if (statusLower === 'cancelled') statusBadgeClass = styles.badgeCancelled;
+
+            let paymentBadgeClass = styles.badgeDefault;
+            if (paymentLower === 'paid') paymentBadgeClass = styles.badgePaid;
+            else if (paymentLower === 'unpaid' || paymentLower === 'pending') paymentBadgeClass = styles.badgeUnpaid;
+            else paymentBadgeClass = styles.badgeCOD;
+
             return (
               <div key={order.id} className={styles.orderCard}>
                 <div className={styles.orderHeader}>
-                  <div>
+                  <div className={styles.orderHeaderLeft}>
                     <div className={styles.orderId}>Order #{displayId}</div>
                     <div className={styles.orderDate}>{formatDate(order.createdAt)}</div>
+                  </div>
+                  <div className={styles.orderBadges}>
+                    <span className={`${styles.badge} ${statusBadgeClass}`}>
+                      {order.status || 'Pending'}
+                    </span>
+                    <span className={`${styles.badge} ${paymentBadgeClass}`}>
+                      {paymentLower === 'paid' ? 'Paid' : 'COD'}
+                    </span>
                   </div>
                 </div>
 
                 {renderTracker(order.status)}
 
                 <div className={styles.orderDetails}>
-                  <div className={styles.customerInfo}>
-                    <h3>Delivery Details</h3>
-                    <p><strong>{order.customerName}</strong></p>
-                    <p>{order.customerMobile}</p>
-                    <p>{order.customerAddress}</p>
-                    {order.notes && <p><em>Note: {order.notes}</em></p>}
+                  
+                  {/* Customer Information Section */}
+                  <div className={styles.infoSection}>
+                    <h3 className={styles.sectionTitle}>Customer Information</h3>
+                    <div className={styles.infoContent}>
+                      <div className={styles.infoRow}>
+                        <span className={styles.infoLabel}>Name:</span>
+                        <span className={styles.infoValue}><strong>{order.customerName}</strong></span>
+                      </div>
+                      <div className={styles.infoRow}>
+                        <span className={styles.infoLabel}>Phone:</span>
+                        <span className={styles.infoValue}>{order.customerMobile}</span>
+                      </div>
+                      <div className={styles.infoRow}>
+                        <span className={styles.infoLabel}>Address:</span>
+                        <span className={styles.infoValue}>{order.customerAddress}</span>
+                      </div>
+                      {order.notes && (
+                        <div className={styles.infoRow}>
+                          <span className={styles.infoLabel}>Note:</span>
+                          <span className={styles.infoValue}><em>{order.notes}</em></span>
+                        </div>
+                      )}
+                    </div>
                   </div>
 
-                  <div className={styles.itemsInfo}>
-                    <h3>Items</h3>
+                  {/* Products Information Section */}
+                  <div className={styles.infoSection}>
+                    <h3 className={styles.sectionTitle}>Product Information</h3>
                     <div className={styles.itemList}>
                       {items.map((item, idx) => (
                         <div key={idx} className={styles.item}>
-                          {item.image ? (
-                            <div className={styles.itemImageWrapper}>
-                              <Image 
-                                src={item.image} 
-                                alt={item.name} 
-                                fill
-                                sizes="40px"
-                                style={{ objectFit: 'contain', padding: '2px' }}
-                              />
+                          <div className={styles.itemImageWrapper}>
+                            <Image 
+                              src={item.image || "/images/placeholder_product.png"} 
+                              alt={item.name} 
+                              fill
+                              sizes="60px"
+                              style={{ objectFit: 'contain', padding: '4px' }}
+                            />
+                          </div>
+                          <div className={styles.itemDetailsText}>
+                            <div className={styles.itemName}>{item.name}</div>
+                            <div className={styles.itemMeta}>
+                              <span className={styles.itemQuantity}>Qty: {item.quantity}</span>
+                              <span className={styles.itemUnitPrice}>@ ₹{Number(item.price).toFixed(2)}</span>
                             </div>
-                          ) : (
-                            <div className={styles.itemImageWrapper}>
-                              <Image 
-                                src="/images/placeholder_product.png" 
-                                alt="Placeholder" 
-                                fill
-                                sizes="40px"
-                                style={{ objectFit: 'contain', padding: '2px' }}
-                              />
-                            </div>
-                          )}
-                          <span className={styles.itemName}>{item.quantity}x {item.name}</span>
-                          <span className={styles.itemPrice}>₹{(item.price * item.quantity).toFixed(2)}</span>
+                          </div>
+                          <div className={styles.itemTotal}>
+                            ₹{(item.price * item.quantity).toFixed(2)}
+                          </div>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className={styles.paymentSummary}>
-                    <h3>Payment</h3>
-                    <div className={styles.summaryRow}>
-                      <span>Subtotal</span>
-                      <span>₹{(order.totalAmount - (order.deliveryCharge || 0) + (order.discountApplied || 0)).toFixed(2)}</span>
-                    </div>
-                    {order.discountApplied > 0 && (
-                      <div className={styles.summaryRow} style={{ color: 'var(--primary)' }}>
-                        <span>Discount ({order.couponCode || 'Coupon'})</span>
-                        <span>-₹{order.discountApplied.toFixed(2)}</span>
+                  {/* Pricing Breakdown Section */}
+                  <div className={styles.infoSection}>
+                    <h3 className={styles.sectionTitle}>Pricing Breakdown</h3>
+                    <div className={styles.pricingSummary}>
+                      <div className={styles.summaryRow}>
+                        <span className={styles.summaryLabel}>Subtotal ({items.reduce((a, b) => a + b.quantity, 0)} items)</span>
+                        <span className={styles.summaryValue}>₹{(order.totalAmount - (order.deliveryCharge || 0) + (order.discountApplied || 0)).toFixed(2)}</span>
                       </div>
-                    )}
-                    <div className={styles.summaryRow}>
-                      <span>Delivery</span>
-                      <span>{(order.deliveryCharge || 0) > 0 ? `₹${order.deliveryCharge.toFixed(2)}` : 'Free'}</span>
-                    </div>
-                    <div className={`${styles.summaryRow} ${styles.total}`}>
-                      <span>Total</span>
-                      <span>₹{order.totalAmount.toFixed(2)}</span>
-                    </div>
-                    <div className={styles.paymentMode}>
-                      {order.paymentStatus === 'paid' ? (
-                        <span style={{ color: '#2e7d32', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                          Paid
-                        </span>
-                      ) : (
-                        'Cash on Delivery'
+                      
+                      {order.discountApplied > 0 && (
+                        <div className={`${styles.summaryRow} ${styles.discountRow}`}>
+                          <span className={styles.summaryLabel}>Discount {order.couponCode ? `(${order.couponCode})` : ''}</span>
+                          <span className={styles.summaryValue}>-₹{order.discountApplied.toFixed(2)}</span>
+                        </div>
                       )}
+                      
+                      <div className={styles.summaryRow}>
+                        <span className={styles.summaryLabel}>Delivery Charge</span>
+                        <span className={styles.summaryValue}>{(order.deliveryCharge || 0) > 0 ? `₹${order.deliveryCharge.toFixed(2)}` : 'Free'}</span>
+                      </div>
+                      
+                      <div className={styles.grandTotalRow}>
+                        <span className={styles.totalLabel}>Grand Total</span>
+                        <span className={styles.totalValue}>₹{order.totalAmount.toFixed(2)}</span>
+                      </div>
                     </div>
                   </div>
+
                 </div>
               </div>
             );

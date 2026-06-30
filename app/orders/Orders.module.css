@@ -260,45 +260,81 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 0;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.orderHeaderLeft {
+  display: flex;
+  flex-direction: column;
 }
 
 .orderId {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: #64748b;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
   font-family: 'Inter', monospace;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.05em;
 }
 
 .orderDate {
   font-weight: 800;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   color: #0f172a;
   letter-spacing: -0.02em;
 }
 
-.orderDetails {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr 1fr;
-  gap: 2.5rem;
+.orderBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
 }
 
-.customerInfo,
-.itemsInfo,
-.paymentSummary {
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badgeDefault { background: #f1f5f9; color: #475569; }
+.badgePending { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
+.badgeProcessing { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+.badgeShipped { background: #fefce8; color: #ca8a04; border: 1px solid #fef08a; }
+.badgeDelivered { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+.badgeCancelled { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+
+.badgePaid { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+.badgeUnpaid { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+.badgeCOD { background: #f8fafc; color: #334155; border: 1px solid #e2e8f0; }
+
+.orderDetails {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.infoSection {
   background: #f8fafc;
-  padding: 2rem;
+  padding: 1.5rem;
   border-radius: 16px;
   border: 1px solid #f1f5f9;
   display: flex;
   flex-direction: column;
+  height: 100%;
 }
 
-.customerInfo h3,
-.itemsInfo h3,
-.paymentSummary h3 {
+.sectionTitle {
   font-size: 0.85rem;
   color: #64748b;
   margin-bottom: 1.25rem;
@@ -309,16 +345,29 @@
   padding-bottom: 0.75rem;
 }
 
-.customerInfo p {
-  margin: 0.5rem 0;
-  color: #334155;
-  font-size: 0.95rem;
-  line-height: 1.5;
+.infoContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.customerInfo strong {
-  color: #0f172a;
+.infoRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.infoLabel {
+  font-size: 0.75rem;
+  color: #64748b;
   font-weight: 600;
+  text-transform: uppercase;
+}
+
+.infoValue {
+  font-size: 0.95rem;
+  color: #1e293b;
+  line-height: 1.4;
 }
 
 .itemList {
@@ -330,89 +379,123 @@
 .item {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   padding: 0.75rem;
-  background: #f8fafc;
+  background: #ffffff;
   border-radius: 12px;
-  border: 1px solid #f1f5f9;
-  transition: transform 0.2s, background 0.2s;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .item:hover {
-  transform: translateX(4px);
-  background: #f1f5f9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.02);
 }
 
 .itemImageWrapper {
-  width: 48px;
-  height: 48px;
-  background: white;
+  width: 54px;
+  height: 54px;
+  background: #f8fafc;
   border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #e2e8f0;
-  overflow: hidden;
   position: relative;
   flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+}
+
+.itemDetailsText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .itemName {
   font-weight: 600;
-  flex: 1;
-  color: #1e293b;
-  font-size: 0.95rem;
+  color: #0f172a;
+  font-size: 0.9rem;
+  line-height: 1.2;
 }
 
-.itemPrice {
+.itemMeta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.itemQuantity {
+  font-weight: 600;
   color: #475569;
-  font-weight: 500;
-  background: #ffffff;
-  padding: 4px 10px;
-  border-radius: 20px;
-  border: 1px solid #e2e8f0;
-  font-size: 0.85rem;
 }
 
+.itemUnitPrice {
+  color: #64748b;
+}
 
+.itemTotal {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 0.95rem;
+  background: #f8fafc;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.pricingSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
 
 .summaryRow {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  align-items: center;
+}
+
+.summaryLabel {
+  font-size: 0.9rem;
   color: #475569;
-  font-size: 0.95rem;
   font-weight: 500;
 }
 
-.summaryRow.total {
+.summaryValue {
+  font-size: 0.95rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.discountRow .summaryLabel, .discountRow .summaryValue {
+  color: #16a34a;
+}
+
+.grandTotalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-top: auto;
-  padding-top: 1.25rem;
+  padding-top: 1rem;
   border-top: 2px dashed #cbd5e1;
+}
+
+.totalLabel {
+  font-size: 1.1rem;
   font-weight: 800;
   color: #0f172a;
-  font-size: 1.35rem;
+}
+
+.totalValue {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f172a;
   letter-spacing: -0.02em;
 }
 
-.paymentMode {
-  margin-top: 1.5rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #ffffff;
-  padding: 0.75rem 1rem;
-  border-radius: 12px;
-  font-size: 0.9rem;
-  color: #334155;
-  font-weight: 600;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
-}
-
 .cancelledAlert {
-  margin: 2rem 0;
-  padding: 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
   background: #fef2f2;
   border: 1px solid #fecaca;
   border-radius: 12px;
@@ -421,15 +504,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  box-shadow: 0 4px 6px rgba(239, 68, 68, 0.1);
-  font-size: 1.1rem;
+  gap: 8px;
+  font-size: 1rem;
 }
 
 @media (max-width: 1024px) {
   .orderDetails {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.5rem;
   }
 }
 
@@ -454,15 +536,28 @@
 }
 
 @media (max-width: 480px) {
-  .container { padding: 2rem 1rem; }
-  .header h1 { font-size: 2rem; }
-  .orderCard { padding: 1.5rem; }
+  .container { padding: 1.5rem 1rem; }
+  .header h1 { font-size: 1.8rem; }
+  .orderCard { padding: 1.25rem; border-radius: 16px; }
+  .orderHeader { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .orderBadges { width: 100%; }
+  
   .trackerWrapper::before { left: 20px; right: 20px; }
   .trackerProgress { left: 20px; width: calc(var(--progress-ratio) * 100% - var(--progress-ratio) * 40px); }
   .step { width: 45px; }
   .stepIcon { width: 24px; height: 24px; }
   .stepLabel { font-size: 0.65rem; }
-  .customerInfo, .itemsInfo, .paymentSummary { padding: 1.25rem; }
-  .orderDate { font-size: 1.1rem; }
-  .summaryRow.total { font-size: 1.15rem; }
+  
+  .orderDetails { gap: 1rem; margin-top: 0.5rem; }
+  .infoSection { padding: 1rem; border-radius: 12px; }
+  
+  .item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 1rem; }
+  .itemImageWrapper { width: 100%; height: 120px; }
+  .itemDetailsText { width: 100%; }
+  .itemName { font-size: 1rem; }
+  .itemTotal { width: 100%; text-align: right; margin-top: 4px; }
+  
+  .grandTotalRow { padding-top: 0.75rem; }
+  .totalLabel { font-size: 1rem; }
+  .totalValue { font-size: 1.15rem; }
 }
