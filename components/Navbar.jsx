@@ -23,7 +23,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={styles.header}>
+      <header className={`${styles.header} ${pathname.startsWith('/profile') ? styles.profileHeaderHiddenMobile : ''}`}>
         <div className={`container ${styles.navContainer}`}>
           
           {/* MOBILE TOP BAR - Only visible on mobile */}

@@ -1,133 +1,230 @@
+/* ==========================================================================
+   BASE DASHBOARD & HEADER LAYOUT
+   ========================================================================== */
 .dashboardWrapper {
-  background-color: #F5F6F3;
+  background-color: #F5F7F5;
   min-height: calc(100vh - 80px);
-  padding-bottom: 80px;
+  padding-bottom: 90px;
   font-family: 'Inter', 'Outfit', sans-serif;
+  color: #1E293B;
+  box-sizing: border-box;
 }
 
 .topHeader {
-  background-color: #1E5E2A;
+  background: linear-gradient(135deg, #164720 0%, #1E5E2A 50%, #257033 100%);
   color: white;
-  padding: 24px 24px 40px;
+  padding: 36px 24px 60px;
   text-align: center;
+  box-shadow: 0 4px 12px rgba(30, 94, 42, 0.15);
 }
 
 .topHeader h1 {
-  font-size: 1.35rem;
-  font-weight: 500;
+  font-size: 1.65rem;
+  font-weight: 700;
   margin: 0;
-  padding-bottom: 20px;
+  padding-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.mobileHomeButton {
+  display: none;
+}
+
+.headerSpacer {
+  display: none;
 }
 
 .dashboardContainer {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 0 16px;
-  margin-top: -30px;
+  max-width: 680px;
+  margin: -40px auto 0;
+  padding: 0 20px;
   position: relative;
   z-index: 10;
+  box-sizing: border-box;
 }
 
 .menuScreen {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 
+/* ==========================================================================
+   PROFILE HEADER CARD - BASE / DESKTOP LAYOUT (min-width: 640px)
+   ========================================================================== */
 .profileHeaderCard {
   background: white;
-  border-radius: 16px;
-  padding: 20px;
+  border-radius: 24px;
+  padding: 32px;
   display: flex;
+  flex-direction: row;
   align-items: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  justify-content: space-between;
+  gap: 28px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .avatarContainer {
-  margin-right: 16px;
+  flex-shrink: 0;
 }
 
 .avatarPlaceholder {
-  width: 80px;
-  height: 80px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
-  background-color: #E4F2E4;
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
   color: #1E5E2A;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2.25rem;
-  font-weight: 600;
+  font-size: 2.5rem;
+  font-weight: 700;
+  border: 3px solid white;
+  box-shadow: 0 4px 14px rgba(30, 94, 42, 0.12);
 }
 
 .avatar {
-  width: 80px;
-  height: 80px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   object-fit: cover;
+  border: 3px solid white;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
 }
 
 .profileInfo {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
 }
 
 .profileName {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #1E5E2A;
-  margin: 0 0 6px 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .profileDetail {
-  font-size: 0.95rem;
-  color: #999;
-  margin: 0 0 2px 0;
+  font-size: 0.98rem;
+  color: #64748B;
+  margin: 0;
 }
 
-.editButton {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: #E4F2E4;
-  color: #1E5E2A;
-  border: none;
+.profileContactList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.profileContactItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #F8FAFC;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid #E2E8F0;
+  color: #334155;
+  font-size: 0.95rem;
+  font-weight: 500;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.contactIcon {
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #1E5E2A;
+  flex-shrink: 0;
+}
+
+.emailText {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.editButton {
+  flex-shrink: 0;
+  align-self: center;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background-color: #E8F5E9;
+  color: #1E5E2A;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #C8E6C9;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .editButton:hover {
   background-color: #C8E6C9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 94, 42, 0.15);
 }
 
+.editButton:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   MAIN MENU LIST CARD - BASE LAYOUT
+   ========================================================================== */
 .menuListCard {
   background: white;
-  border-radius: 16px;
-  padding: 8px 0;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  border-radius: 24px;
+  padding: 12px 0;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .menuRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px;
+  padding: 18px 26px;
   background: none;
   border: none;
-  border-bottom: 1px solid #F0F0F0;
+  border-bottom: 1px solid #F3F4F6;
   cursor: pointer;
   text-decoration: none;
   width: 100%;
   text-align: left;
-  transition: background-color 0.2s;
+  transition: all 0.2s ease;
+  min-height: 76px;
+  box-sizing: border-box;
 }
 
 .menuRow:hover {
-  background-color: #FAFAFA;
+  background-color: #F8FAFC;
+  padding-left: 30px;
+}
+
+.menuRow:active {
+  background-color: #F1F5F9;
 }
 
 .menuRow:last-child {
@@ -137,83 +234,126 @@
 .menuRowLeft {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
+  min-width: 0;
+  flex: 1;
 }
 
 .menuRowIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.menuRow:hover .menuRowIcon {
+  transform: scale(1.08);
 }
 
 .menuRowText {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 600;
-  color: #222;
+  color: #1E293B;
+  white-space: normal;
+  line-height: 1.3;
 }
 
 .menuRowRight {
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #9CA3AF;
+  transition: transform 0.2s ease, color 0.2s ease;
+  flex-shrink: 0;
+  margin-left: 12px;
 }
 
+.menuRow:hover .menuRowRight {
+  transform: translateX(4px);
+  color: #4B5563;
+}
+
+/* ==========================================================================
+   LOGOUT CARD - BASE LAYOUT
+   ========================================================================== */
 .logoutCard {
   background: white;
-  border-radius: 16px;
-  padding: 18px 20px;
+  border-radius: 24px;
+  padding: 20px 26px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-  border: none;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(229, 57, 53, 0.15);
   cursor: pointer;
   width: 100%;
-  transition: background-color 0.2s;
+  transition: all 0.2s ease;
+  min-height: 76px;
+  box-sizing: border-box;
 }
 
 .logoutCard:hover {
-  background-color: #FFF5F5;
+  background-color: #FEF2F2;
+  border-color: rgba(229, 57, 53, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(229, 57, 53, 0.08);
+}
+
+.logoutCard:active {
+  transform: translateY(0);
 }
 
 .logoutLeft {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
 }
 
 .logoutIcon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: #FFF0F0;
-  color: #E53935;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: #FEE2E2;
+  color: #DC2626;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .logoutText {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 600;
-  color: #E53935;
+  color: #DC2626;
 }
 
 .logoutRight {
-  color: #E53935;
+  color: #DC2626;
   display: flex;
   align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
 }
 
-/* DETAILS SCREEN STYLES */
+.logoutCard:hover .logoutRight {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   DETAILS SCREEN STYLES - BASE LAYOUT
+   ========================================================================== */
 .mainContent {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
 }
 
 .backNav {
-  margin-bottom: 16px;
+  margin-bottom: 4px;
 }
 
 .backButton {
@@ -222,44 +362,84 @@
   gap: 8px;
   color: #1E5E2A;
   font-weight: 600;
-  background: none;
-  border: none;
+  background: white;
+  border: 1px solid rgba(30, 94, 42, 0.15);
+  border-radius: 14px;
   cursor: pointer;
-  padding: 8px 0;
-  font-size: 1rem;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.backButton:hover {
+  background-color: #E8F5E9;
+  transform: translateX(-3px);
 }
 
 .pageHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 4px;
 }
 
 .pageTitle {
-  font-size: 1.5rem;
+  font-size: 1.65rem;
   font-weight: 700;
-  color: #333;
+  color: #111827;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.actionButton {
+  padding: 10px 20px;
+  border-radius: 14px;
+  background-color: #1E5E2A;
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 10px rgba(30, 94, 42, 0.2);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.actionButton:hover {
+  background-color: #164720;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(30, 94, 42, 0.3);
 }
 
 .sectionCard {
   background: white;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  border-radius: 24px;
+  padding: 30px 32px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
 }
 
 .sectionHeader {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #EAEAEA;
+  border-bottom: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .sectionTitle {
   font-size: 1.1rem;
-  font-weight: 600;
-  color: #333;
+  font-weight: 700;
+  color: #111827;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  margin: 0;
 }
 
 .infoGrid {
@@ -268,7 +448,7 @@
   gap: 20px;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 640px) {
   .infoGrid {
     grid-template-columns: 1fr 1fr;
   }
@@ -278,6 +458,18 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  padding: 16px 20px;
+  background-color: #F8FAFC;
+  border-radius: 16px;
+  border: 1.5px solid #E2E8F0;
+  min-width: 0;
+  box-sizing: border-box;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: border-color 0.2s ease;
+}
+
+.infoItem:hover {
+  border-color: #CBD5E1;
 }
 
 .infoItem.fullWidth {
@@ -285,16 +477,20 @@
 }
 
 .label {
-  font-size: 0.8rem;
-  color: #757575;
-  font-weight: 600;
+  font-size: 0.78rem;
+  color: #475569;
+  font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .value {
-  font-size: 1.05rem;
-  color: #1a1a1a;
-  font-weight: 500;
+  font-size: 1.08rem;
+  color: #0F172A;
+  font-weight: 600;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.4;
 }
 
 .editForm {
@@ -309,7 +505,7 @@
   gap: 20px;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 640px) {
   .formGrid {
     grid-template-columns: 1fr 1fr;
   }
@@ -326,93 +522,340 @@
 }
 
 .formGroup label {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  color: #555;
+  color: #334155;
 }
 
 .premiumInput {
   width: 100%;
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid #EAEAEA;
-  background: #F9F9F9;
-  color: #333;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1.5px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #0F172A;
   font-size: 1rem;
-  transition: all 0.2s;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
 }
 
 .premiumInput:focus {
   outline: none;
   border-color: #1E5E2A;
   background: white;
-  box-shadow: 0 0 0 3px rgba(30, 94, 42, 0.1);
+  box-shadow: 0 0 0 4px rgba(30, 94, 42, 0.1);
 }
 
 .premiumInput:disabled {
-  background-color: #F0F0F0;
-  color: #999;
+  background-color: #F1F5F9;
+  color: #94A3B8;
+  border-color: #E2E8F0;
+  cursor: not-allowed;
 }
 
 .formActions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 14px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #E5E7EB;
 }
 
 .formActions button {
-  padding: 12px 24px;
-  border-radius: 12px;
+  padding: 12px 26px;
+  border-radius: 14px;
   font-weight: 600;
+  font-size: 0.95rem;
   cursor: pointer;
   border: none;
+  transition: all 0.2s ease;
 }
 
 .formActions button:first-child {
-  background-color: #F0F0F0;
-  color: #333;
+  background-color: #F1F5F9;
+  color: #475569;
+}
+
+.formActions button:first-child:hover {
+  background-color: #E2E8F0;
+  color: #1E293B;
 }
 
 .formActions button:last-child {
   background-color: #1E5E2A;
   color: white;
+  box-shadow: 0 2px 10px rgba(30, 94, 42, 0.2);
 }
 
-.actionButton {
-  padding: 10px 16px;
-  border-radius: 10px;
-  background-color: #1E5E2A;
-  color: white;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.formActions button:last-child:hover {
+  background-color: #164720;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(30, 94, 42, 0.3);
 }
 
-@media (max-width: 480px) {
+/* ==========================================================================
+   RESPONSIVE ARCHITECTURE - TABLET BREAKPOINT (640px to 1023px)
+   ========================================================================== */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .dashboardContainer {
+    max-width: 640px;
+    padding: 0 24px;
+  }
+  .profileHeaderCard {
+    padding: 28px 24px;
+    gap: 20px;
+  }
+  .sectionCard {
+    padding: 28px 24px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE ARCHITECTURE - MOBILE BREAKPOINT (max-width: 639px)
+   CRITICAL FIX: Vertical stacking eliminates crowding and horizontal clipping
+   ========================================================================== */
+@media (max-width: 639px) {
+  .dashboardWrapper {
+    min-height: 100vh;
+  }
+  .topHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 16px 48px;
+  }
+  .topHeader h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    padding: 0;
+  }
+  .mobileHomeButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px 14px;
+    border-radius: 20px;
+    transition: background 0.2s ease;
+  }
+  .mobileHomeButton:active {
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .headerSpacer {
+    display: block;
+    width: 76px;
+  }
   .dashboardContainer {
     padding: 0 16px;
+    margin-top: -32px;
   }
-  
+
+  /* Profile Header Card -> Clean Vertical Mobile Stack */
   .profileHeaderCard {
-    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding: 26px 20px;
+    border-radius: 20px;
   }
-  
-  .avatarPlaceholder {
-    width: 64px;
-    height: 64px;
-    font-size: 1.75rem;
+  .avatarContainer {
+    margin: 0 auto;
   }
-  
+  .avatarPlaceholder,
   .avatar {
-    width: 64px;
-    height: 64px;
+    width: 80px;
+    height: 80px;
+    font-size: 2.2rem;
+    border: 3px solid white;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
   }
-  
+  .profileInfo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
   .profileName {
-    font-size: 1.15rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+    word-break: break-word;
+    text-align: center;
+  }
+  .profileContactList {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+  .profileContactItem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #F8FAFC;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid #E2E8F0;
+    color: #334155;
+    font-size: 0.95rem;
+    font-weight: 500;
+    max-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  .emailText {
+    overflow-wrap: break-word;
+    word-break: break-word;
+    min-width: 0;
+  }
+  .editButton {
+    width: 100%;
+    max-width: 280px;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 0.98rem;
+    margin-top: 6px;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(30, 94, 42, 0.1);
+  }
+
+  /* Main Menu List Card -> Mobile Touch Optimization */
+  .menuListCard {
+    border-radius: 20px;
+    padding: 8px 0;
+  }
+  .menuRow {
+    padding: 18px 20px;
+    min-height: 72px;
+    gap: 12px;
+  }
+  .menuRow:hover {
+    padding-left: 20px; /* Disable slide animation on touch devices */
+  }
+  .menuRowLeft {
+    gap: 16px;
+    flex: 1;
+    min-width: 0;
+  }
+  .menuRowIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .menuRowText {
+    font-size: 1.05rem;
+    white-space: normal;
+    line-height: 1.3;
+  }
+  .logoutCard {
+    padding: 18px 20px;
+    min-height: 72px;
+    border-radius: 20px;
+  }
+
+  /* Details Screen -> Mobile Card Visibility */
+  .sectionCard {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+  .infoGrid, .formGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .infoItem {
+    padding: 16px;
+    border-radius: 14px;
+    gap: 6px;
+  }
+  .label {
+    font-size: 0.75rem;
+  }
+  .value {
+    font-size: 1.05rem;
+  }
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .actionButton {
+    width: 100%;
+    justify-content: center;
+  }
+  .formActions {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+  .formActions button {
+    width: 100%;
+    padding: 14px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE ARCHITECTURE - SMALL MOBILE BREAKPOINT (max-width: 379px)
+   CRITICAL FIX: Proportional scaling for extra narrow mobile screens (320px)
+   ========================================================================== */
+@media (max-width: 379px) {
+  .dashboardContainer {
+    padding: 0 12px;
+    margin-top: -28px;
+  }
+  .profileHeaderCard {
+    padding: 20px 14px;
+    gap: 16px;
+  }
+  .avatarPlaceholder,
+  .avatar {
+    width: 70px;
+    height: 70px;
+    font-size: 1.9rem;
+  }
+  .profileName {
+    font-size: 1.2rem;
+  }
+  .profileContactItem {
+    padding: 6px 12px;
+    font-size: 0.88rem;
+    width: 100%;
+  }
+  .editButton {
+    padding: 10px 16px;
+    font-size: 0.92rem;
+  }
+  .menuRow {
+    padding: 16px 16px;
+    min-height: 66px;
+  }
+  .menuRowIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .menuRowText {
+    font-size: 0.98rem;
+  }
+  .logoutCard {
+    padding: 16px 16px;
+    min-height: 66px;
+  }
+  .sectionCard {
+    padding: 20px 16px;
+  }
+  .infoItem {
+    padding: 14px;
   }
 }

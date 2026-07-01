@@ -440,3 +440,10 @@
   padding: 0 4px;
   box-shadow: 0 2px 4px rgba(255, 75, 75, 0.3);
 }
+
+/* Hide Velenja Mart header on mobile when on Profile Page for full-screen native app feel */
+@media (max-width: 768px) {
+  .profileHeaderHiddenMobile {
+    display: none !important;
+  }
+}
