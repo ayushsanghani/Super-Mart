@@ -85,7 +85,7 @@ model Order {
 
 model Settings {
   id                    String   @id @default("default")
-  storeName             String   @default("Velenja Mart")
+  storeName             String   @default("Super Mart")
   contactEmail          String?
   minOrder              Float    @default(99.0)
   deliveryCharge        Float    @default(30.0)

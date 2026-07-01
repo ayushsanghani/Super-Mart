@@ -1,7 +1,7 @@
 export default function manifest() {
   return {
-    name: 'Velenja Mart',
-    short_name: 'Velenja',
+    name: 'Super Mart',
+    short_name: 'Super Mart',
     description: 'Premium local grocery ordering platform. Fast, smooth, and fresh.',
     start_url: '/',
     display: 'standalone',

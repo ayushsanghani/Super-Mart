@@ -41,7 +41,7 @@ export default function LoginPage() {
     <div style={{ display: 'flex', minHeight: '80vh', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
       <div className="card" style={{ padding: '40px', width: '100%', maxWidth: '400px', textAlign: 'center' }}>
         <h1 style={{ marginBottom: '8px', color: 'var(--primary)', fontSize: '1.75rem' }}>Welcome Back</h1>
-        <p className="text-muted" style={{ marginBottom: '32px' }}>Sign in to Velenja Mart</p>
+        <p className="text-muted" style={{ marginBottom: '32px' }}>Sign in to Super Mart</p>
         
         {error && (
           <div style={{ backgroundColor: '#fee2e2', color: '#b91c1c', padding: '12px', borderRadius: '8px', marginBottom: '20px', fontSize: '0.875rem' }}>

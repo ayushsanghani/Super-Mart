@@ -2,7 +2,7 @@ import Link from 'next/link';
 import styles from './admin.module.css';
 
 export const metadata = {
-  title: "Admin Panel - Velenja Mart",
+  title: "Admin Panel - Super Mart",
 };
 
 export default function AdminLayout({ children }) {
@@ -10,7 +10,7 @@ export default function AdminLayout({ children }) {
     <div className={styles.adminLayout}>
       <aside className={styles.sidebar}>
         <div className={styles.sidebarHeader}>
-          <h2>Velenja Admin</h2>
+          <h2>Super Mart Admin</h2>
         </div>
         <nav className={styles.nav}>
           <Link href="/admin" className={styles.navLink}>Dashboard</Link>

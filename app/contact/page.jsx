@@ -6,7 +6,7 @@ import HelpSupportContent from "@/components/HelpSupportContent";
 export default function ContactPage() {
   return (
     <div style={{ padding: '36px 20px', maxWidth: '840px', margin: '0 auto', minHeight: '80vh', boxSizing: 'border-box' }}>
-      <div style={{ marginBottom: '28px', display: 'flex', alignItems: 'center', justify-content: 'space-between', flexWrap: 'wrap', gap: '14px' }}>
+      <div style={{ marginBottom: '28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px' }}>
         <div>
           <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#0f172a', margin: '0 0 4px 0', letterSpacing: '-0.02em' }}>Help & Support</h1>
           <p style={{ fontSize: '0.95rem', color: '#64748b', margin: 0 }}>We are here to assist you 24/7</p>

@@ -4,8 +4,8 @@ import Image from 'next/image';
 import styles from './Categories.module.css';
 
 export const metadata = {
-  title: 'All Categories - Velenja Mart',
-  description: 'Browse all grocery categories at Velenja Mart',
+  title: 'All Categories - Super Mart',
+  description: 'Browse all grocery categories at Super Mart',
 };
 
 export default async function CategoriesPage() {

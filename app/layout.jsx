@@ -19,12 +19,12 @@ export const viewport = {
 };
 
 export const metadata = {
-  title: "Velenja Mart - Local Grocery Ordering",
+  title: "Super Mart - Local Grocery Ordering",
   description: "Premium local grocery ordering platform. Fast, smooth, and fresh.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Velenja",
+    title: "Super Mart",
   },
 };
 

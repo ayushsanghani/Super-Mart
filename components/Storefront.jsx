@@ -104,7 +104,7 @@ export default function Storefront({ categories, products, initialCategoryId }) 
             {/* Right Image Column */}
             <div className={styles.heroImageCol}>
               <Image 
-                src="/velenja_mart_custom_hero.png" 
+                src="/super_mart_hero.png" 
                 alt="Fresh premium groceries, delivered same day" 
                 width={1920}
                 height={1080}

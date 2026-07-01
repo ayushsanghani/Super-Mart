@@ -1,4 +1,4 @@
-const CACHE_NAME = 'velenja-cache-v3';
+const CACHE_NAME = 'supermart-cache-v3';
 const urlsToCache = [
   '/'
 ];

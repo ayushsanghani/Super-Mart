@@ -8,8 +8,8 @@ const supabase = createClient(
 );
 
 async function createAdmin() {
-  const email = 'admin@velenjamart.com';
-  const password = 'VelenjaAdminSecure#2026';
+  const email = 'admin@supermart.com';
+  const password = 'SuperMartAdminSecure#2026';
   
   console.log(`Attempting to create admin account: ${email}`);
   
@@ -18,7 +18,7 @@ async function createAdmin() {
     password: password,
     options: {
       data: {
-        full_name: 'Velenja Admin',
+        full_name: 'Super Mart Admin',
       }
     }
   });

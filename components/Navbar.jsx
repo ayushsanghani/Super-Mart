@@ -44,7 +44,7 @@ export default function Navbar() {
 
             <Link href="/" className={styles.mobileLogoContainer}>
               <div className={styles.logo}>
-                Velenja <span>Mart</span>
+                Super <span>Mart</span>
               </div>
             </Link>
             
@@ -62,7 +62,7 @@ export default function Navbar() {
           <div className={styles.leftSection}>
             <Link href="/" className={styles.logoContainer}>
               <div className={styles.logo}>
-                Velenja <span>Mart</span>
+                Super <span>Mart</span>
               </div>
               <div className={styles.logoSubtitle}>Same Day Delivery</div>
             </Link>

@@ -130,7 +130,7 @@ export default function CheckoutPage() {
           key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_T7M8WnmF9w8fRz",
           amount: resultData.razorpayOrder.amount,
           currency: resultData.razorpayOrder.currency,
-          name: settings.storeName || "Velenja Mart",
+          name: settings.storeName || "Super Mart",
           description: "Order Payment",
           order_id: resultData.razorpayOrder.id,
           handler: async function (response) {
@@ -182,7 +182,7 @@ export default function CheckoutPage() {
 
       function finalizeOrderSuccess(orderId) {
         // 2. Generate WhatsApp Message
-        let message = `*New Order - Velenja Mart*\n\n`;
+        let message = `*New Order - Super Mart*\n\n`;
         const displayId = orderId && orderId.startsWith('00000000-0000-0000-0000-000000') ? orderId.slice(-6) : orderId?.slice(0, 8).toUpperCase();
         if (displayId) message += `*Order ID:* #${displayId}\n\n`;
         message += `*Customer Details:*\nName: ${formData.name}\nMobile: ${formData.mobile}\nAddress: ${formData.address}\n`;

@@ -80,7 +80,7 @@ export function CartProvider({ children }) {
   }, []);
 
   const loadLocalCart = () => {
-    const savedCart = localStorage.getItem('velenja-cart');
+    const savedCart = localStorage.getItem('supermart-cart') || localStorage.getItem('velenja-cart');
     if (savedCart) {
       try {
         setCartItems(JSON.parse(savedCart));
@@ -128,7 +128,7 @@ export function CartProvider({ children }) {
   // Sync to localStorage if guest
   useEffect(() => {
     if (!user) {
-      localStorage.setItem('velenja-cart', JSON.stringify(cartItems));
+      localStorage.setItem('supermart-cart', JSON.stringify(cartItems));
     }
   }, [cartItems, user]);
 

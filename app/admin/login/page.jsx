@@ -40,7 +40,7 @@ export default function AdminLogin() {
   return (
     <div style={{ display: 'flex', minHeight: '100vh', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--bg-main)' }}>
       <div className="card" style={{ padding: '40px', width: '100%', maxWidth: '400px', textAlign: 'center' }}>
-        <h1 style={{ marginBottom: '8px', color: 'var(--primary)', fontSize: '1.5rem' }}>Velenja Admin</h1>
+        <h1 style={{ marginBottom: '8px', color: 'var(--primary)', fontSize: '1.5rem' }}>Super Mart Admin</h1>
         <p className="text-muted" style={{ marginBottom: '16px' }}>Sign in to manage your store</p>
         
         <div style={{ backgroundColor: '#e0f2fe', color: '#0369a1', padding: '12px', borderRadius: '8px', marginBottom: '24px', fontSize: '0.875rem', textAlign: 'left' }}>
@@ -61,7 +61,7 @@ export default function AdminLogin() {
               className="input" 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@velenja.com"
+              placeholder="admin@supermart.com"
               required
             />
           </div>
