@@ -255,14 +255,17 @@
   font-weight: 700;
 }
 
-/* Order Details & Cards */
+/* Order Details & Cards - Dark Highlighted Header Section */
 .orderHeader {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #f1f5f9;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
   flex-wrap: wrap;
   gap: 16px;
 }
@@ -270,21 +273,23 @@
 .orderHeaderLeft {
   display: flex;
   flex-direction: column;
+  gap: 4px;
 }
 
 .orderId {
-  font-size: 1rem;
-  color: #64748b;
-  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+  color: #94a3b8;
+  margin-bottom: 0;
   font-family: 'Inter', monospace;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .orderDate {
   font-weight: 800;
   font-size: 1.15rem;
-  color: #0f172a;
+  color: #ffffff;
   letter-spacing: -0.02em;
 }
 
@@ -539,7 +544,7 @@
   .container { padding: 1.5rem 1rem; }
   .header h1 { font-size: 1.8rem; }
   .orderCard { padding: 1.25rem; border-radius: 16px; }
-  .orderHeader { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .orderHeader { flex-direction: column; align-items: flex-start; gap: 12px; padding: 1rem; border-radius: 12px; }
   .orderBadges { width: 100%; }
   
   .trackerWrapper::before { left: 20px; right: 20px; }
