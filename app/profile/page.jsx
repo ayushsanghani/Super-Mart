@@ -6,6 +6,7 @@ import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import { useWishlist } from "@/components/WishlistContext";
 import ProductCard from "@/components/ProductCard";
+import HelpSupportContent from "@/components/HelpSupportContent";
 import styles from "./page.module.css";
 
 export default function ProfilePage() {
@@ -275,7 +276,7 @@ export default function ProfilePage() {
                 </div>
               </button>
 
-              <Link href="/contact" className={styles.menuRow} style={{borderBottom: 'none'}}>
+              <button className={styles.menuRow} onClick={() => setActiveScreen('help')} style={{borderBottom: 'none'}}>
                 <div className={styles.menuRowLeft}>
                   <div className={styles.menuRowIcon} style={{color: '#5C6BC0', backgroundColor: '#E8EAF6'}}>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
@@ -285,7 +286,7 @@ export default function ProfilePage() {
                 <div className={styles.menuRowRight}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
                 </div>
-              </Link>
+              </button>
             </div>
 
             {/* Logout Card */}
@@ -495,6 +496,27 @@ export default function ProfilePage() {
               )}
             </div>
 
+          </main>
+        )}
+
+        {/* === HELP & SUPPORT SCREEN === */}
+        {activeScreen === 'help' && (
+          <main className={styles.mainContent}>
+            <div className={styles.backNav}>
+              <button className={styles.backButton} onClick={() => setActiveScreen('menu')}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back
+              </button>
+            </div>
+
+            <div className={styles.pageHeader}>
+              <h2 className={styles.pageTitle}>Help & Support</h2>
+            </div>
+
+            <HelpSupportContent />
           </main>
         )}
       </div>

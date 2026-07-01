@@ -1,0 +1,341 @@
+/* ==========================================================================
+   HELP & SUPPORT CONTENT STYLES
+   Premium, responsive layout for contact action buttons and FAQ accordion.
+   ========================================================================== */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* --- SUPPORT ACTION BUTTONS --- */
+.actionsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.actionsHeader {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.01em;
+}
+
+.actionsSubtitle {
+  font-size: 0.92rem;
+  color: #64748b;
+  margin: 0 0 8px 0;
+}
+
+.buttonsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.supportCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.supportCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.supportCard:active {
+  transform: translateY(-1px);
+}
+
+/* Call Us Card -> Slate Theme */
+.callCard {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: white;
+  border: 1px solid #334155;
+}
+
+.callIconCircle {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+/* WhatsApp Card -> Green Theme */
+.whatsappCard {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: white;
+  border: 1px solid #166534;
+}
+
+.whatsappIconCircle {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cardTitle {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.cardSubtitle {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.cardPhone {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  margin-top: 4px;
+  font-family: 'Inter', monospace;
+  letter-spacing: 0.03em;
+}
+
+/* --- FAQ SECTION --- */
+.faqSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.faqHeaderTitle {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.faqCategoryGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  box-sizing: border-box;
+}
+
+.categoryTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faqItem {
+  border: 1px solid #f1f5f9;
+  border-radius: 16px;
+  background: #f8fafc;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.faqItem:hover {
+  border-color: #cbd5e1;
+}
+
+.faqQuestionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+.questionLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.qBadge {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #334155;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.faqQuestionText {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.faqToggleIcon {
+  color: #64748b;
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faqToggleIcon.open {
+  transform: rotate(180deg);
+  color: #0f172a;
+}
+
+.faqAnswerBox {
+  padding: 0 18px 18px 56px;
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+  border-top: 1px dashed rgba(0, 0, 0, 0.05);
+  padding-top: 12px;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS (max-width: 639px)
+   ========================================================================== */
+@media (max-width: 639px) {
+  .container {
+    gap: 24px;
+  }
+  
+  .buttonsGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  
+  .supportCard {
+    padding: 18px 16px;
+    border-radius: 18px;
+    gap: 14px;
+  }
+  
+  .callIconCircle,
+  .whatsappIconCircle {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+  }
+  
+  .cardTitle {
+    font-size: 1.1rem;
+  }
+  
+  .cardSubtitle {
+    font-size: 0.82rem;
+  }
+  
+  .faqCategoryGroup {
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
+  
+  .faqQuestionBtn {
+    padding: 14px 14px;
+    gap: 10px;
+  }
+  
+  .questionLeft {
+    gap: 10px;
+  }
+  
+  .faqQuestionText {
+    font-size: 0.95rem;
+  }
+  
+  .faqAnswerBox {
+    padding: 12px 14px 14px 14px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Extra small mobile screens (max-width: 379px) */
+@media (max-width: 379px) {
+  .supportCard {
+    padding: 16px 14px;
+  }
+  .callIconCircle,
+  .whatsappIconCircle {
+    width: 42px;
+    height: 42px;
+  }
+  .cardTitle {
+    font-size: 1.05rem;
+  }
+  .faqCategoryGroup {
+    padding: 14px 12px;
+  }
+  .faqQuestionText {
+    font-size: 0.92rem;
+  }
+}

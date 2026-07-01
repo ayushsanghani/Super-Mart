@@ -1,99 +1,42 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import HelpSupportContent from "@/components/HelpSupportContent";
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
-  const [status, setStatus] = useState({ loading: false, success: false, error: "" });
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus({ loading: true, success: false, error: "" });
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
-      });
-
-      const data = await res.json();
-      
-      if (data.success) {
-        setStatus({ loading: false, success: true, error: "" });
-        setFormData({ name: "", email: "", subject: "", message: "" });
-      } else {
-        setStatus({ loading: false, success: false, error: data.error || "Failed to send message" });
-      }
-    } catch (err) {
-      setStatus({ loading: false, success: false, error: "An error occurred" });
-    }
-  };
-
   return (
-    <div style={{ display: 'flex', minHeight: '80vh', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-      <div className="card" style={{ padding: '40px', width: '100%', maxWidth: '500px' }}>
-        <h1 style={{ marginBottom: '8px', color: 'var(--primary)', fontSize: '1.75rem', textAlign: 'center' }}>Contact Us</h1>
-        <p className="text-muted" style={{ marginBottom: '32px', textAlign: 'center' }}>We'd love to hear from you!</p>
-        
-        {status.success && (
-          <div style={{ backgroundColor: '#dcfce7', color: '#15803d', padding: '16px', borderRadius: '8px', marginBottom: '20px' }}>
-            Your message has been sent successfully! We will get back to you soon.
-          </div>
-        )}
-        
-        {status.error && (
-          <div style={{ backgroundColor: '#fee2e2', color: '#b91c1c', padding: '16px', borderRadius: '8px', marginBottom: '20px' }}>
-            {status.error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          <div>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '600' }}>Full Name</label>
-            <input 
-              type="text" 
-              className="input" 
-              value={formData.name}
-              onChange={(e) => setFormData({...formData, name: e.target.value})}
-              required
-            />
-          </div>
-          <div>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '600' }}>Email Address</label>
-            <input 
-              type="email" 
-              className="input" 
-              value={formData.email}
-              onChange={(e) => setFormData({...formData, email: e.target.value})}
-              required
-            />
-          </div>
-          <div>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '600' }}>Subject</label>
-            <input 
-              type="text" 
-              className="input" 
-              value={formData.subject}
-              onChange={(e) => setFormData({...formData, subject: e.target.value})}
-              required
-            />
-          </div>
-          <div>
-            <label style={{ display: 'block', marginBottom: '8px', fontWeight: '600' }}>Message</label>
-            <textarea 
-              className="input" 
-              rows="5"
-              value={formData.message}
-              onChange={(e) => setFormData({...formData, message: e.target.value})}
-              required
-            ></textarea>
-          </div>
-          <button type="submit" className="btn btn-primary" disabled={status.loading}>
-            {status.loading ? "Sending..." : "Send Message"}
-          </button>
-        </form>
+    <div style={{ padding: '36px 20px', maxWidth: '840px', margin: '0 auto', minHeight: '80vh', boxSizing: 'border-box' }}>
+      <div style={{ marginBottom: '28px', display: 'flex', alignItems: 'center', justify-content: 'space-between', flexWrap: 'wrap', gap: '14px' }}>
+        <div>
+          <h1 style={{ fontSize: '1.8rem', fontWeight: '800', color: '#0f172a', margin: '0 0 4px 0', letterSpacing: '-0.02em' }}>Help & Support</h1>
+          <p style={{ fontSize: '0.95rem', color: '#64748b', margin: 0 }}>We are here to assist you 24/7</p>
+        </div>
+        <Link 
+          href="/profile" 
+          style={{ 
+            display: 'inline-flex', 
+            alignItems: 'center', 
+            gap: '6px', 
+            color: '#164720', 
+            fontWeight: '600', 
+            fontSize: '0.92rem',
+            textDecoration: 'none', 
+            padding: '10px 16px', 
+            background: '#e8f5e9', 
+            borderRadius: '14px',
+            border: '1px solid #c8e6c9',
+            transition: 'all 0.2s ease'
+          }}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Back to Profile
+        </Link>
       </div>
+      
+      <HelpSupportContent />
     </div>
   );
 }
